@@ -378,8 +378,6 @@ a:hover { color: var(--accent-dark); }
   background: var(--illustration);
   color: var(--ink);
 }
-.avatar--sm { width: 56px; height: 56px; }
-
 /* 7. Abschnitte der Startseite */
 
 /* Hero */
@@ -692,11 +690,9 @@ a:hover { color: var(--accent-dark); }
 .press-card__cta { margin-top: auto; font-weight: 700; color: var(--accent); }
 
 /* Verein: Team */
-.team { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 40px; }
-.team--compact { max-width: 760px; margin-bottom: 0; }
+.team { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-bottom: 40px; }
 .person {
   display: flex;
-  flex: 1 1 220px;
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
@@ -709,7 +705,6 @@ a:hover { color: var(--accent-dark); }
 .person .avatar { width: 104px; height: 104px; }
 .person .avatar svg { width: 75%; height: 75%; }
 .person .team-portrait { display: block; object-fit: cover; }
-.team--compact + .group-title { margin-top: 40px; }
 .team-mascot { max-width: 372px; }
 .person__info { min-width: 0; }
 .person__name { margin: 0; font-weight: 700; }
