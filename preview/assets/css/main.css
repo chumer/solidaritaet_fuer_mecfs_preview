@@ -690,7 +690,7 @@ a:hover { color: var(--accent-dark); }
 .press-card__cta { margin-top: auto; font-weight: 700; color: var(--accent); }
 
 /* Verein: Team */
-.team { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-bottom: 40px; }
+.team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 40px; }
 .person {
   display: flex;
   flex-direction: column;
@@ -702,7 +702,7 @@ a:hover { color: var(--accent-dark); }
   background: var(--tint);
 }
 .person--compact { flex-direction: row; align-items: center; padding: 22px; }
-.person .avatar { width: 104px; height: 104px; }
+.person .avatar { width: 128px; height: 128px; }
 .person .avatar svg { width: 75%; height: 75%; }
 .person .team-portrait { display: block; object-fit: cover; }
 .team-mascot { max-width: 372px; }
@@ -995,6 +995,7 @@ a:hover { color: var(--accent-dark); }
 
 /* Navigation wird ab 960 px zum Menü */
 @media (max-width: 960px) {
+  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-header__inner { position: relative; flex-wrap: wrap; gap: 12px; }
   .site-header__donate { margin-left: auto; }
   .menu-toggle { display: flex; }
@@ -1100,9 +1101,9 @@ a:hover { color: var(--accent-dark); }
   .press-card { padding: 22px; }
   .press-card__media { margin: -22px -22px 6px; }
 
-  .team { gap: 12px; }
+  .team { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .person { flex-direction: row; align-items: center; padding: 16px 18px; }
-  .person .avatar { width: 76px; height: 76px; }
+  .person .avatar { width: 88px; height: 88px; }
 
   .project,
   .help-card { padding: 24px; }
