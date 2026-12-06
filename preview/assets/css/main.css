@@ -706,6 +706,11 @@ a:hover { color: var(--accent-dark); }
   background: var(--tint);
 }
 .person--compact { flex-direction: row; align-items: center; padding: 22px; }
+.person .avatar { width: 104px; height: 104px; }
+.person .avatar svg { width: 75%; height: 75%; }
+.person .team-portrait { display: block; object-fit: cover; }
+.team--compact + .group-title { margin-top: 40px; }
+.team-mascot { max-width: 372px; }
 .person__info { min-width: 0; }
 .person__name { margin: 0; font-weight: 700; }
 .person__degree { display: block; }
@@ -1102,8 +1107,7 @@ a:hover { color: var(--accent-dark); }
 
   .team { gap: 12px; }
   .person { flex-direction: row; align-items: center; padding: 16px 18px; }
-  .person .avatar { width: 56px; height: 56px; }
-  .person .avatar svg { width: 42px; height: 42px; }
+  .person .avatar { width: 76px; height: 76px; }
 
   .project,
   .help-card { padding: 24px; }

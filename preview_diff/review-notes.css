@@ -1,0 +1,10 @@
+/* Local review only. All markers are inline; the tooltip never takes up page space. */
+ins[data-review], del[data-review] { cursor: help; font: inherit; border-radius: .12em; }
+ins[data-review] { background: #c9efcf; color: #114823; text-decoration: underline solid #25813e; text-underline-offset: .12em; }
+del[data-review] { background: #ffd5d8; color: #812331; text-decoration: line-through; }
+.review-star { display: inline; border: 0; background: transparent; padding: 0 .16em; margin: 0; font: bold 1em/1 system-ui,sans-serif; vertical-align: super; color: #b51c30; cursor: help; }
+[data-review]:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.review-tip[hidden] { display: none; }
+.review-tip { position: fixed; z-index: 9999; box-sizing: border-box; width: min(28rem, calc(100vw - 16px)); max-height: min(55vh, 24rem); overflow: auto; overscroll-behavior: contain; background: #fff; color: #172433; border: 1px solid #87939d; border-radius: .4rem; box-shadow: 0 3px 16px #13263c38; padding: .65rem .85rem; text-align: left; font: .9rem/1.45 system-ui,sans-serif; }
+.review-tip p { margin: 0; }
+.review-tip p + p { margin-top: .35rem; }
