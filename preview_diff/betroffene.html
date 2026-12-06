@@ -26,6 +26,8 @@
   <script>document.documentElement.classList.add("js");</script>
   <script src="../preview/assets/js/main.js" defer></script>
 <meta name="robots" content="noindex">
+<link rel="stylesheet" href="review-notes.css">
+<script src="review-notes.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -55,7 +57,7 @@
   <main class="page" id="inhalt">
     <div class="page__inner">
       <p class="eyebrow">Betroffene</p>
-      <h1>Berichte von Betroffenen</h1>
+      <h1>Berichte von Betroffenen<button type="button" class="review-star" data-review="review-relaunch-betroffene-1" aria-label="Änderung anzeigen" aria-describedby="tip-review-relaunch-betroffene-1">*</button></h1>
       <p class="page__lead">ME/CFS verändert Leben – oft unbemerkt von der Umgebung. Hier erzählen Betroffene selbst.</p>
       <article class="story">
       <h2>Barbara, 35</h2>
@@ -107,5 +109,6 @@
       </nav>
     </div>
   </footer>
+<div role="tooltip" class="review-tip" id="tip-review-relaunch-betroffene-1" hidden><p><strong>Vorher:</strong> Die Erfahrungsberichte standen auf about.html in einer langen Textspalte.</p><p><strong>Nachher:</strong> Die Berichte stehen auf betroffene.html mit eigenen Überschriften, Absätzen und einer einheitlichen Seitennavigation.</p><p><strong>Warum?</strong> Vergleich mit der offiziellen Website · c7edc03: Die Erfahrungsberichte bleiben erhalten und werden leichter lesbar gegliedert.</p></div>
 </body>
 </html>
