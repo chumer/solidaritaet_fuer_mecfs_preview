@@ -1017,6 +1017,7 @@ a:hover { color: var(--accent-dark); }
 
 /* Formular (Beitrittserklärung) */
 .form {
+  --zip-width: 8rem;
   max-width: 760px;
   padding: clamp(24px, 4vw, 44px);
   border-radius: 22px;
@@ -1024,15 +1025,23 @@ a:hover { color: var(--accent-dark); }
 }
 .page .form__title { margin: 0 0 16px; }
 .page .form h3,
-.choices legend { margin: 32px 0 8px; padding: 0; font-size: 21px; font-weight: 700; }
-.choices legend { margin: 0; }
-.page .form__text { margin: 0 0 16px; font-size: 17px; }
+.choices legend {
+  margin: 36px 0 6px;
+  padding: 0;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+}
+.page .form__text { margin: 0 0 14px; font-size: 16px; }
 .page .form__hint { margin: 0 0 20px; font-size: 15px; color: var(--muted); }
-.page .form__hint--next { margin: 28px 0 0; }
-.form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.field--wide { grid-column: 1 / -1; }
-.field label { font-size: 17px; font-weight: 700; }
+
+/* Felder: volle Breite, außer PLZ (schmal) neben Ort und E-Mail neben Telefon */
+.form__grid { display: flex; flex-wrap: wrap; gap: 18px 20px; }
+.field { display: flex; flex: 1 1 100%; flex-direction: column; gap: 6px; min-width: 0; }
+.field--half { flex-basis: calc(50% - 10px); }
+.field--zip { flex: 0 0 var(--zip-width); }
+.field--city { flex-basis: calc(100% - var(--zip-width) - 20px); }
+.field label { font-size: 16px; font-weight: 700; }
 .field input,
 .choice,
 .form-message textarea {
@@ -1041,27 +1050,45 @@ a:hover { color: var(--accent-dark); }
   color: var(--ink);
   background: #FFFFFF;
 }
-.field input { width: 100%; min-height: 52px; padding: 0 16px; font: inherit; }
+.field input { width: 100%; min-height: 50px; padding: 0 14px; font: inherit; }
 .field input[aria-invalid="true"],
 .choices:has([aria-invalid="true"]) .choice { border-color: var(--error); background: var(--error-tint); }
-.page .field__error { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.4; color: var(--error); }
-.choices { min-width: 0; margin: 32px 0 24px; padding: 0; border: 0; }
-.choice { display: flex; align-items: flex-start; gap: 12px; margin-top: 12px; padding: 16px 18px; font-size: 17px; cursor: pointer; }
+.page .field__error { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.4; color: var(--error); }
+
+/* Auswahl der Mitgliedschaft */
+.choices { min-width: 0; margin: 36px 0 0; padding: 0; border: 0; }
+.choices legend { margin: 0; }
+.choice { display: flex; align-items: flex-start; gap: 12px; margin-top: 12px; padding: 14px 16px; font-size: 16px; line-height: 1.5; cursor: pointer; }
+.choice strong { font-size: 17px; }
+.choice:has(:checked) { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); }
 .choices .field__error { margin-top: 8px; }
-.check { display: flex; align-items: flex-start; gap: 12px; margin-top: 24px; }
+.page .form__fee {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin: 12px 0 28px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 17px;
+  background: var(--tint-strong);
+}
+
+.check { display: flex; align-items: flex-start; gap: 12px; margin-top: 24px; font-weight: 700; }
 .check input,
-.choice input { flex: none; width: 22px; height: 22px; margin: 3px 0 0; accent-color: var(--accent); }
+.choice input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--accent); }
 .check input[aria-invalid="true"] { outline: 2px solid var(--error); outline-offset: 2px; }
 .check + .field__error { margin: 4px 0 0 34px; }
-.form .btn { margin-top: 12px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.page .form__hint--next { margin: 28px 0 0; }
+.form .btn { justify-content: center; margin-top: 14px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .form-message {
   margin-top: 24px;
   padding: 20px 24px;
   border-radius: 14px;
   background: var(--tint-strong);
 }
-.form-message p { margin: 0; }
-.form-message textarea { display: block; width: 100%; margin-top: 14px; padding: 12px 16px; font: inherit; font-size: 15px; line-height: 1.5; }
+.form-message p { margin: 0; font-size: 17px; }
+.form-message textarea { display: block; width: 100%; margin-top: 14px; padding: 12px 14px; font: inherit; font-size: 15px; line-height: 1.5; }
 .member-privacy { max-width: 760px; }
 .member-privacy p { font-size: 17px; overflow-wrap: anywhere; }
 
@@ -1207,7 +1234,12 @@ a:hover { color: var(--accent-dark); }
   .page h1 { font-size: 36px; }
   .page .page__lead { margin-bottom: 40px; font-size: 19px; }
   .page h2 { margin-top: 48px; }
-  .form__grid { grid-template-columns: minmax(0, 1fr); }
+  .form { --zip-width: 7.5rem; }
+  .form__grid { column-gap: 12px; }
+  .field--half { flex-basis: 100%; }
+  .field--city { flex-basis: calc(100% - var(--zip-width) - 12px); }
+  .form .btn { width: 100%; }
+  .form-message { padding: 18px; }
   .story blockquote { font-size: 22px; }
   .stream { padding: 26px 22px; }
   .stream__play { width: 72px; height: 72px; }

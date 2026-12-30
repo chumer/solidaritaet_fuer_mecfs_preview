@@ -36,6 +36,8 @@ Die Beitrittserklärung überträgt nichts: Sie öffnet eine ausgefüllte E-Mail
   Die Logohöhe in Kooperationen lässt sich pro Logo mit `style="--logo-height: 60px"` anpassen (Standard 56px).
 - **Icons:** einmal oben in `index.html` als `<symbol>` definiert, eingesetzt mit
   `<svg class="icon" width="20" height="20"><use href="#icon-clock"/></svg>`.
+- **CSS oder JavaScript geändert:** in allen HTML-Dateien den Wert hinter `?v=` am Verweis auf die Datei ändern
+  (z. B. `main.css?v=2`). Sonst zeigen Browser bis zu zehn Minuten neue Seiten mit dem alten Stylesheet.
 - **Kopf- und Fußbereich** sind auf allen sechs Seiten gleich – Änderungen bitte überall nachziehen.
 
 ## CSS-Aufbau

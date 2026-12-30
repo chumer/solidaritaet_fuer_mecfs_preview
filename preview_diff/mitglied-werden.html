@@ -22,10 +22,10 @@
   <link rel="icon" href="../preview/favicon.ico">
   <link rel="preload" href="../preview/assets/fonts/montserrat-600-800.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="../preview/assets/fonts/atkinson-400.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="../preview/assets/css/main.css">
+  <link rel="stylesheet" href="../preview/assets/css/main.css?v=451f192a">
   <script>document.documentElement.classList.add("js");</script>
-  <script src="../preview/assets/js/main.js" defer></script>
-  <script src="../preview/assets/js/beitritt.js" defer></script>
+  <script src="../preview/assets/js/main.js?v=7dde6fda" defer></script>
+  <script src="../preview/assets/js/beitritt.js?v=ea5e3fc8" defer></script>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="review-notes.css">
 <script src="review-notes.js" defer></script>
@@ -69,27 +69,27 @@
         <h3>Persönliche Angaben</h3>
         <p class="form__hint">Felder mit * sind Pflichtfelder.</p>
         <div class="form__grid">
-          <div class="field field--wide">
+          <div class="field">
             <label for="beitritt-name">Name *</label>
             <input id="beitritt-name" name="Name" type="text" autocomplete="name" required>
           </div>
-          <div class="field field--wide">
-            <label for="beitritt-strasse">Adresse: Straße und Hausnummer *</label>
+          <div class="field">
+            <label for="beitritt-strasse">Straße und Hausnummer *</label>
             <input id="beitritt-strasse" name="Strasse" type="text" autocomplete="street-address" required>
           </div>
-          <div class="field">
+          <div class="field field--zip">
             <label for="beitritt-plz">PLZ *</label>
             <input id="beitritt-plz" name="PLZ" type="text" inputmode="numeric" autocomplete="postal-code" required>
           </div>
-          <div class="field">
+          <div class="field field--city">
             <label for="beitritt-ort">Ort *</label>
             <input id="beitritt-ort" name="Ort" type="text" autocomplete="address-level2" required>
           </div>
-          <div class="field field--wide">
+          <div class="field field--half">
             <label for="beitritt-email">E-Mail *</label>
             <input id="beitritt-email" name="E-Mail" type="email" autocomplete="email" required>
           </div>
-          <div class="field field--wide">
+          <div class="field field--half">
             <label for="beitritt-telefon">Telefon (freiwillig)</label>
             <input id="beitritt-telefon" name="Telefon" type="tel" autocomplete="tel">
           </div>
@@ -107,9 +107,9 @@
           </label>
         </fieldset>
 
-        <p class="form__text"><strong id="beitritt-beitrag">Mitgliedsbeitrag: 30 Euro pro Jahr</strong></p>
+        <p class="form__fee" id="beitritt-beitrag"><span>Mitgliedsbeitrag:</span> <strong>30 Euro pro Jahr</strong></p>
         <p class="form__text" id="beitritt-pflichten">Ich verpflichte mich, den festgesetzten Mitgliedsbeitrag fristgerecht zu bezahlen. Mir ist bekannt, dass die Mitgliedschaft erst mit Annahme des Antrags durch die vom Vorstand beauftragte Person bzw. Personen zustande kommt. Der Austritt ist jederzeit schriftlich gegenüber dem Vorstand möglich.</p>
-        <p class="form__text" id="beitritt-daten">Meine Daten werden zur Bearbeitung des Antrags und Verwaltung der Mitgliedschaft gemäß § 17b der Vereinsstatuten und den geltenden Datenschutzbestimmungen verarbeitet. Die <a href="#datenschutzinformation">Datenschutzinformation des Vereins</a> habe ich erhalten.</p>
+        <p class="form__text" id="beitritt-daten">Meine Daten werden zur Bearbeitung des Antrags und Verwaltung der Mitgliedschaft gemäß §&nbsp;17b der Vereinsstatuten und den geltenden Datenschutzbestimmungen verarbeitet. Die <a href="#datenschutzinformation">Datenschutzinformation des Vereins</a> habe ich erhalten.</p>
 
         <label class="check">
           <input id="beitritt-bestaetigung" type="checkbox" name="Bestaetigung" value="Ja" required>
