@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mitglied werden – Solidarität für ME/CFS</title>
+  <meta name="description" content="Beitrittserklärung: Mitglied im Verein „Solidarität für ME/CFS“ werden.">
+  <meta name="theme-color" content="#1C4BA0">
+  <link rel="canonical" href="https://solidaritaetfuermecfs.com/mitglied-werden.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Solidarität für ME/CFS">
+  <meta property="og:locale" content="de_AT">
+  <meta property="og:title" content="Mitglied werden – Solidarität für ME/CFS">
+  <meta property="og:description" content="Beitrittserklärung: Mitglied im Verein „Solidarität für ME/CFS“ werden.">
+  <meta property="og:url" content="https://chumer.github.io/solidaritaet_fuer_mecfs_preview/preview/mitglied-werden.html">
+  <meta property="og:image" content="https://chumer.github.io/solidaritaet_fuer_mecfs_preview/preview/assets/img/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo mit blauer Schleife und dem Schriftzug „Solidarität für ME/CFS“">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preload" href="assets/fonts/montserrat-600-800.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/atkinson-400.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/beitritt.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__ribbon" src="assets/img/ribbon.png" alt="" width="482" height="900">
+        <span class="brand__name">Solidarität für ME/CFS</span>
+      </a>
+      <nav class="site-nav" id="hauptmenue" aria-label="Hauptnavigation">
+        <a class="site-nav__link" href="index.html#mecfs">ME/CFS</a>
+        <a class="site-nav__link" href="index.html#aktionen">Aktionen &amp; Projekte</a>
+        <a class="site-nav__link" href="index.html#presse">Presse</a>
+        <a class="site-nav__link" href="index.html#verein">Verein</a>
+        <a class="site-nav__link" href="index.html#merch">Merch</a>
+      </nav>
+      <a class="btn btn--nav btn--primary site-header__donate" href="index.html#spenden">Spenden</a>
+      <button class="menu-toggle" type="button" aria-controls="hauptmenue" aria-expanded="false" aria-label="Menü öffnen">
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page" id="inhalt">
+    <div class="page__inner">
+      <p class="eyebrow">Verein</p>
+      <h1>Mitglied werden</h1>
+      <p class="page__lead">Mit eurer Mitgliedschaft stärkt ihr unseren Einsatz für Menschen mit ME/CFS. Füllt dafür die Beitrittserklärung aus – wir melden uns per E-Mail.</p>
+
+      <!-- Sendeadresse des Formular-Dienstes als action="https://form.taxi/s/…" eintragen, sobald das Konto eingerichtet ist. Ohne action sendet das Formular nichts. -->
+      <form class="form" id="beitritt-form" method="post">
+        <h2 class="form__title">Beitrittserklärung</h2>
+        <p class="form__hint">Felder mit * sind Pflichtfelder.</p>
+        <input type="hidden" name="_subject" value="Neue Beitrittserklärung">
+        <input type="hidden" name="_lang" value="de">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+
+        <div class="form__grid">
+          <div class="field field--wide">
+            <label for="beitritt-titel">Titel</label>
+            <input id="beitritt-titel" name="Titel" type="text" autocomplete="honorific-prefix">
+          </div>
+          <div class="field">
+            <label for="beitritt-vorname">Vorname *</label>
+            <input id="beitritt-vorname" name="Vorname" type="text" autocomplete="given-name" required>
+          </div>
+          <div class="field">
+            <label for="beitritt-nachname">Nachname *</label>
+            <input id="beitritt-nachname" name="Nachname" type="text" autocomplete="family-name" required>
+          </div>
+          <div class="field field--wide">
+            <label for="beitritt-email">E-Mail-Adresse *</label>
+            <input id="beitritt-email" name="E-Mail" type="email" autocomplete="email" required>
+          </div>
+          <div class="field field--wide">
+            <label for="beitritt-strasse">Straße und Hausnummer</label>
+            <input id="beitritt-strasse" name="Strasse" type="text" autocomplete="street-address">
+          </div>
+          <div class="field">
+            <label for="beitritt-plz">PLZ</label>
+            <input id="beitritt-plz" name="PLZ" type="text" inputmode="numeric" autocomplete="postal-code">
+          </div>
+          <div class="field">
+            <label for="beitritt-ort">Ort</label>
+            <input id="beitritt-ort" name="Ort" type="text" autocomplete="address-level2">
+          </div>
+          <div class="field field--wide">
+            <label for="beitritt-telefon">Telefonnummer</label>
+            <input id="beitritt-telefon" name="Telefon" type="tel" autocomplete="tel">
+          </div>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" name="Beitritt" value="Ich beantrage die Aufnahme als Mitglied" required>
+          <span>Ich beantrage die Aufnahme als Mitglied in den Verein „Solidarität für ME/CFS“.&nbsp;*</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="Datenschutz" value="Datenschutzerklärung gelesen" required>
+          <span>Ich habe die <a href="datenschutz.html#beitritt">Datenschutzerklärung</a> gelesen.&nbsp;*</span>
+        </label>
+
+        <button class="btn btn--primary" type="submit">Beitrittserklärung absenden</button>
+
+        <div class="form-message" id="beitritt-inaktiv" role="alert" hidden>
+          <p><strong>Das Formular ist noch nicht freigeschaltet.</strong> Es wurden keine Daten gesendet. Ihr könnt uns eure Angaben stattdessen <a data-mail href="mailto:solidaritaetfuermecfs@gmail.com">per E-Mail schicken</a>.</p>
+        </div>
+        <div class="form-message" id="beitritt-fehler" role="alert" hidden>
+          <p><strong>Das Senden hat leider nicht geklappt.</strong> Bitte versucht es später noch einmal oder schickt uns eure Angaben <a data-mail href="mailto:solidaritaetfuermecfs@gmail.com">per E-Mail</a>.</p>
+        </div>
+      </form>
+
+      <div class="form-message" id="beitritt-danke" tabindex="-1" hidden>
+        <p><strong>Danke!</strong> Die Beitrittserklärung ist bei uns eingegangen. Wir melden uns per E-Mail.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <img class="site-footer__logo" loading="lazy" src="assets/img/logo.png" alt="Logo: Solidarität für ME/CFS" width="1200" height="1047">
+        <div>
+          <p class="site-footer__name">Solidarität für ME/CFS</p>
+          <p class="site-footer__mail"><a href="mailto:solidaritaetfuermecfs@gmail.com">solidaritaetfuermecfs@gmail.com</a></p>
+        </div>
+      </div>
+      <nav class="site-footer__links" aria-label="Weitere Links">
+        <a href="https://www.instagram.com/solidaritaetfuermecfs" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/share/14VWEX9NeKy/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.tiktok.com/@solidaritaetfuermecfs" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://linktr.ee/solidaritaetfuermecfs" target="_blank" rel="noopener noreferrer">Linktree</a>
+        <a href="https://solidaritaet-fuer-mecfs.myspreadshop.at/all?mainDesignId=357460579&amp;designName=Solidarit%C3%A4t+f%C3%BCr+ME%2FCFS+Awareness" target="_blank" rel="noopener noreferrer">Merch-Shop</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

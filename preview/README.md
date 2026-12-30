@@ -9,19 +9,23 @@ oder jedem Webspace. Zum Ansehen einfach `index.html` im Browser öffnen.
 index.html             Startseite (alle Abschnitte, Anker wie #aktionen, #spenden)
 rueckblick-2026.html   Rückblick auf den Aktionstag 2026
 betroffene.html        Berichte von Betroffenen
+mitglied-werden.html   Beitrittserklärung (Formular, Versand über Form.taxi)
 impressum.html         Impressum
 datenschutz.html       Datenschutzerklärung
 favicon.ico
 CNAME                  eigene Domain für GitHub Pages (nicht löschen)
 assets/
   css/main.css         gesamtes Styling (Farben, Schriften, Bausteine, Mobil-Regeln)
-  js/main.js           Menü-Knopf für Handy und Tablet (einziges Skript)
+  js/main.js           Menü-Knopf für Handy und Tablet
+  js/beitritt.js       Versand der Beitrittserklärung (nur auf mitglied-werden.html)
   fonts/               Montserrat + Atkinson Hyperlegible, lokal (SIL Open Font License)
   img/                 Logos, Flyer, QR-Code, og-image.jpg (Vorschaubild beim Teilen, 1200 × 630)
   video/               Videos + Vorschaubilder
 ```
 
 Es werden keine externen Dienste geladen (keine Google Fonts, kein Tracking, keine Einbettungen).
+Nur das Absenden der Beitrittserklärung geht an den Formular-Dienst Form.taxi: Dessen Sendeadresse
+steht im `action`-Attribut des Formulars in `mitglied-werden.html`.
 
 ## Häufige Änderungen
 
@@ -33,7 +37,7 @@ Es werden keine externen Dienste geladen (keine Google Fonts, kein Tracking, kei
   Die Logohöhe in Kooperationen lässt sich pro Logo mit `style="--logo-height: 60px"` anpassen (Standard 56px).
 - **Icons:** einmal oben in `index.html` als `<symbol>` definiert, eingesetzt mit
   `<svg class="icon" width="20" height="20"><use href="#icon-clock"/></svg>`.
-- **Kopf- und Fußbereich** sind auf allen fünf Seiten gleich – Änderungen bitte überall nachziehen.
+- **Kopf- und Fußbereich** sind auf allen sechs Seiten gleich – Änderungen bitte überall nachziehen.
 
 ## CSS-Aufbau
 
