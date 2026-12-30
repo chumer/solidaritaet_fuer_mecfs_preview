@@ -59,73 +59,91 @@
     <div class="page__inner">
       <p class="eyebrow">Verein<button type="button" class="review-star" data-review="review-beitritt-seite-1" aria-label="Änderung anzeigen" aria-describedby="tip-review-beitritt-seite-1">*</button></p>
       <h1>Mitglied werden</h1>
-      <p class="page__lead"><ins data-review="review-beitritt-seite-2" tabindex="0" aria-describedby="tip-review-beitritt-seite-2">Mit eurer Mitgliedschaft stärkt ihr unseren Einsatz für Menschen mit ME/CFS. Füllt dafür die Beitrittserklärung aus – wir melden uns per E-Mail.</ins><button type="button" class="review-star" data-review="review-beitritt-seite-2" aria-label="Änderung anzeigen" aria-describedby="tip-review-beitritt-seite-2">*</button></p>
+      <p class="page__lead"><ins data-review="review-beitritt-seite-2" tabindex="0" aria-describedby="tip-review-beitritt-seite-2">Mit eurer Mitgliedschaft stärkt ihr unseren Einsatz für Menschen mit ME/CFS. Füllt die Beitrittserklärung aus und schickt sie uns als E-Mail.</ins><button type="button" class="review-star" data-review="review-beitritt-seite-2" aria-label="Änderung anzeigen" aria-describedby="tip-review-beitritt-seite-2">*</button></p>
 
-      <!-- Sendeadresse des Formular-Dienstes als action="https://form.taxi/s/…" eintragen, sobald das Konto eingerichtet ist. Ohne action sendet das Formular nichts. -->
-      <form class="form" id="beitritt-form" method="post">
+      <!-- Ohne JavaScript öffnet der Browser über action="mailto:…" selbst eine E-Mail mit den Angaben. -->
+      <form class="form" id="beitritt-form" action="mailto:solidaritaetfuermecfs@gmail.com?subject=Beitrittserkl%C3%A4rung" method="post" enctype="text/plain">
         <h2 class="form__title">Beitrittserklärung</h2>
-        <p class="form__hint">Felder mit * sind Pflichtfelder.</p>
-        <input type="hidden" name="_subject" value="Neue Beitrittserklärung">
-        <input type="hidden" name="_lang" value="de">
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+        <p class="form__text" id="beitritt-antrag">Ich beantrage die Aufnahme in den Verein „Solidarität für ME/CFS“ und erkenne die Vereinsstatuten an.</p>
 
+        <h3>Persönliche Angaben</h3>
+        <p class="form__hint">Felder mit * sind Pflichtfelder.</p>
         <div class="form__grid">
           <div class="field field--wide">
-            <label for="beitritt-titel">Titel</label>
-            <input id="beitritt-titel" name="Titel" type="text" autocomplete="honorific-prefix">
-          </div>
-          <div class="field">
-            <label for="beitritt-vorname">Vorname *</label>
-            <input id="beitritt-vorname" name="Vorname" type="text" autocomplete="given-name" required>
-          </div>
-          <div class="field">
-            <label for="beitritt-nachname">Nachname *</label>
-            <input id="beitritt-nachname" name="Nachname" type="text" autocomplete="family-name" required>
+            <label for="beitritt-name">Name *</label>
+            <input id="beitritt-name" name="Name" type="text" autocomplete="name" required>
           </div>
           <div class="field field--wide">
-            <label for="beitritt-email">E-Mail-Adresse *</label>
+            <label for="beitritt-strasse">Adresse: Straße und Hausnummer *</label>
+            <input id="beitritt-strasse" name="Strasse" type="text" autocomplete="street-address" required>
+          </div>
+          <div class="field">
+            <label for="beitritt-plz">PLZ *</label>
+            <input id="beitritt-plz" name="PLZ" type="text" inputmode="numeric" autocomplete="postal-code" required>
+          </div>
+          <div class="field">
+            <label for="beitritt-ort">Ort *</label>
+            <input id="beitritt-ort" name="Ort" type="text" autocomplete="address-level2" required>
+          </div>
+          <div class="field field--wide">
+            <label for="beitritt-email">E-Mail *</label>
             <input id="beitritt-email" name="E-Mail" type="email" autocomplete="email" required>
           </div>
           <div class="field field--wide">
-            <label for="beitritt-strasse">Straße und Hausnummer</label>
-            <input id="beitritt-strasse" name="Strasse" type="text" autocomplete="street-address">
-          </div>
-          <div class="field">
-            <label for="beitritt-plz">PLZ</label>
-            <input id="beitritt-plz" name="PLZ" type="text" inputmode="numeric" autocomplete="postal-code">
-          </div>
-          <div class="field">
-            <label for="beitritt-ort">Ort</label>
-            <input id="beitritt-ort" name="Ort" type="text" autocomplete="address-level2">
-          </div>
-          <div class="field field--wide">
-            <label for="beitritt-telefon">Telefonnummer</label>
+            <label for="beitritt-telefon">Telefon (freiwillig)</label>
             <input id="beitritt-telefon" name="Telefon" type="tel" autocomplete="tel">
           </div>
         </div>
 
+        <fieldset class="choices">
+          <legend>Mitgliedschaft *</legend>
+          <label class="choice">
+            <input id="beitritt-mitgliedschaft" type="radio" name="Mitgliedschaft" value="Ordentliches Mitglied (stimmberechtigt)" required>
+            <span><strong>Ordentliches Mitglied</strong> (stimmberechtigt)<br>Ich möchte mich aktiv an der Vereinsarbeit beteiligen und/oder den Verein anderweitig unterstützen.</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="Mitgliedschaft" value="Außerordentliches Mitglied (nur beratende Funktion)" required>
+            <span><strong>Außerordentliches Mitglied</strong> (nur beratende Funktion)<br>Ich möchte den Verein insbesondere durch finanzielle oder sachliche Unterstützung fördern.</span>
+          </label>
+        </fieldset>
+
+        <p class="form__text"><strong id="beitritt-beitrag">Mitgliedsbeitrag: 30 Euro pro Jahr</strong></p>
+        <p class="form__text" id="beitritt-pflichten">Ich verpflichte mich, den festgesetzten Mitgliedsbeitrag fristgerecht zu bezahlen. Mir ist bekannt, dass die Mitgliedschaft erst mit Annahme des Antrags durch die vom Vorstand beauftragte Person bzw. Personen zustande kommt. Der Austritt ist jederzeit schriftlich gegenüber dem Vorstand möglich.</p>
+        <p class="form__text" id="beitritt-daten">Meine Daten werden zur Bearbeitung des Antrags und Verwaltung der Mitgliedschaft gemäß § 17b der Vereinsstatuten und den geltenden Datenschutzbestimmungen verarbeitet. Die <a href="#datenschutzinformation">Datenschutzinformation des Vereins</a> habe ich erhalten.</p>
+
         <label class="check">
-          <input id="beitritt-antrag" type="checkbox" name="Beitritt" value="Ich beantrage die Aufnahme als Mitglied" required>
-          <span>Ich beantrage die Aufnahme als Mitglied in den Verein „Solidarität für ME/CFS“.&nbsp;*</span>
-        </label>
-        <label class="check">
-          <input id="beitritt-datenschutz" type="checkbox" name="Datenschutz" value="Datenschutzerklärung gelesen" required>
-          <span>Ich habe die <a href="datenschutz.html#beitritt">Datenschutzerklärung</a> gelesen.&nbsp;*</span>
+          <input id="beitritt-bestaetigung" type="checkbox" name="Bestaetigung" value="Ja" required>
+          <span>Ich bestätige diese Beitrittserklärung.&nbsp;*</span>
         </label>
 
-        <button class="btn btn--primary" type="submit">Beitrittserklärung absenden</button>
+        <p class="form__hint form__hint--next">Im nächsten Schritt öffnet sich euer E-Mail-Programm mit der ausgefüllten Beitrittserklärung. Erst wenn ihr die E-Mail abschickt, ist der Antrag gestellt.</p>
+        <button class="btn btn--primary" type="submit">Weiter zur E-Mail</button>
 
-        <div class="form-message" id="beitritt-inaktiv" role="alert" hidden>
-          <p><strong>Das Formular ist noch nicht freigeschaltet.</strong> Es wurden keine Daten gesendet. Ihr könnt uns eure Angaben stattdessen <a data-mail href="mailto:solidaritaetfuermecfs@gmail.com">per E-Mail schicken</a>.</p>
-        </div>
-        <div class="form-message" id="beitritt-fehler" role="alert" hidden>
-          <p><strong>Das Senden hat leider nicht geklappt.</strong> Bitte versucht es später noch einmal oder schickt uns eure Angaben <a data-mail href="mailto:solidaritaetfuermecfs@gmail.com">per E-Mail</a>.</p>
+        <div class="form-message" id="beitritt-weiter" role="status" hidden>
+          <p><strong>Bitte schickt jetzt die E-Mail ab.</strong> Es hat sich kein E-Mail-Programm geöffnet? Dann kopiert diesen Text und schickt ihn an <a href="mailto:solidaritaetfuermecfs@gmail.com">solidaritaetfuermecfs@gmail.com</a>:</p>
+          <textarea id="beitritt-text" rows="12" readonly aria-label="Text der Beitrittserklärung"></textarea>
         </div>
       </form>
 
-      <div class="form-message" id="beitritt-danke" tabindex="-1" hidden>
-        <p><strong>Danke!</strong> Die Beitrittserklärung ist bei uns eingegangen. Wir melden uns per E-Mail.</p>
-      </div>
+      <section class="member-privacy" id="datenschutzinformation">
+        <h2>Datenschutzinformation für Mitglieder</h2>
+        <p>Solidarität für ME/CFS – Information gemäß Art. 13 DSGVO</p>
+        <h3>1. Verantwortlicher</h3>
+        <p>Verein „Solidarität für ME/CFS“, ZVR-Zahl: 1555221996<br>Anschrift: St. Peter Hauptstraße 197a/5, 8042 Graz<br>E-Mail: <a href="mailto:solidaritaetfuermecfs@gmail.com">solidaritaetfuermecfs@gmail.com</a></p>
+        <h3>2. Daten und Zwecke</h3>
+        <p>Wir verarbeiten die im Aufnahmeantrag angegebenen Daten (Name, Adresse, E-Mail, freiwillig Telefon) sowie Mitgliedsart und Beitragszahlungen. Zwecke sind die Bearbeitung des Aufnahmeantrags, die Mitglieder- und Beitragsverwaltung sowie Einladungen und Mitteilungen des Vereins.</p>
+        <h3>3. Rechtsgrundlagen</h3>
+        <p>Art. 6 Abs. 1 lit. b DSGVO (Mitgliedschaftsverhältnis) und Art. 6 Abs. 1 lit. c DSGVO (gesetzliche Aufzeichnungs- und Aufbewahrungspflichten). Die Angabe der Telefonnummer ist freiwillig (Art. 6 Abs. 1 lit. a DSGVO) und kann jederzeit widerrufen werden. Name, Adresse und E-Mail sind für die Mitgliedschaft erforderlich. Ohne diese Angaben ist eine Aufnahme nicht möglich.</p>
+        <h3>4. Empfänger</h3>
+        <p>Zugriff haben nur die mit der Mitgliederverwaltung betrauten Vereinsfunktionäre und die Rechnungsprüfer. Eine Weitergabe an Dritte erfolgt nur mit Ihrer Einwilligung oder soweit gesetzlich verpflichtend (§ 17b Abs. 2 der Statuten). Technische Dienstleister (z. B. für Mitgliederverwaltung oder E-Mail) werden nur als Auftragsverarbeiter gemäß Art. 28 DSGVO eingesetzt.</p>
+        <h3>5. Google-Dienste und Übermittlung in die USA</h3>
+        <p>Wir nutzen für Kommunikation und Mitgliederverwaltung Dienste von Google (insbesondere Gmail und Google Drive). Anbieter für Nutzer in der EU ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei können Daten auch an die Google LLC in den USA übermittelt werden. Die Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert. Die Übermittlung erfolgt auf Grundlage des Angemessenheitsbeschlusses der Europäischen Kommission vom 10. Juli 2023 (Art. 45 DSGVO).</p>
+        <h3>6. Speicherdauer</h3>
+        <p>Die Daten werden für die Dauer der Mitgliedschaft gespeichert und danach gelöscht, soweit keine gesetzlichen Aufbewahrungspflichten entgegenstehen (insbesondere sieben Jahre für Zahlungsunterlagen gemäß § 132 BAO).</p>
+        <h3>7. Ihre Rechte</h3>
+        <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 15–18 und 20 DSGVO) sowie auf Widerruf einer Einwilligung mit Wirkung für die Zukunft. Anfragen richten Sie bitte an die oben genannte E-Mail-Adresse. Sie können sich zudem bei der Österreichischen Datenschutzbehörde beschweren: Barichgasse 40–42, 1030 Wien, <a href="mailto:dsb@dsb.gv.at">dsb@dsb.gv.at</a>, <a href="https://www.dsb.gv.at/" target="_blank" rel="noopener noreferrer">www.dsb.gv.at</a>.</p>
+        <p class="muted small note">Stand: Dezember 2026</p>
+      </section>
     </div>
   </main>
 
@@ -149,7 +167,7 @@
       </nav>
     </div>
   </footer>
-<div role="tooltip" class="review-tip" id="tip-review-beitritt-seite-1" hidden><p><strong>Vorher:</strong> Diese Seite gab es nicht.</p><p><strong>Nachher:</strong> Die ganze Seite ist neu: Beitrittsformular mit Vorname, Nachname und E-Mail-Adresse als Pflichtfeldern; Titel, Anschrift und Telefonnummer sind freiwillig. Bewusst ohne Frage nach der eigenen Erkrankung (Gesundheitsdaten). Fehlende Pflichtfelder werden beim Absenden rot hinterlegt, mit deutschen Meldungen direkt am Feld.</p><p><strong>Warum?</strong> Feedback · Beitrittserklärung: Der Verein braucht eine Beitrittserklärung wie bei UN:LOCKJU, auf einer Seite, die von der Startseite verlinkt ist. Weil GitHub Pages keine Formulare verarbeitet: eigenes Formular, Versand über einen Formular-Dienst.<br>Feedback · Fehlermeldungen: Die Fehlermeldungen kamen vom Browser und waren auf Englisch. Nicht ausgefüllte Felder sollen wie bei UN:LOCKJU rot hinterlegt sein.<br>Offen: Mitgliedskategorien und Beiträge fehlen noch. Das Formular sendet erst, wenn der Verein ein Form.taxi-Konto hat und dessen Sendeadresse eingetragen ist; bis dahin erscheint beim Absenden ein Hinweis, und es werden keine Daten übertragen.</p></div>
-<div role="tooltip" class="review-tip" id="tip-review-beitritt-seite-2" hidden><p><strong>Vorher:</strong> Diese Seite gab es nicht.</p><p><strong>Nachher:</strong> Mit eurer Mitgliedschaft stärkt ihr unseren Einsatz für Menschen mit ME/CFS. Füllt dafür die Beitrittserklärung aus – wir melden uns per E-Mail.</p><p><strong>Warum?</strong> Feedback · Beitrittserklärung: Der Verein braucht eine Beitrittserklärung wie bei UN:LOCKJU, auf einer Seite, die von der Startseite verlinkt ist. Weil GitHub Pages keine Formulare verarbeitet: eigenes Formular, Versand über einen Formular-Dienst.<br>Feedback · Fehlermeldungen: Die Fehlermeldungen kamen vom Browser und waren auf Englisch. Nicht ausgefüllte Felder sollen wie bei UN:LOCKJU rot hinterlegt sein.<br>Offen: Mitgliedskategorien und Beiträge fehlen noch. Das Formular sendet erst, wenn der Verein ein Form.taxi-Konto hat und dessen Sendeadresse eingetragen ist; bis dahin erscheint beim Absenden ein Hinweis, und es werden keine Daten übertragen.</p></div>
+<div role="tooltip" class="review-tip" id="tip-review-beitritt-seite-1" hidden><p><strong>Vorher:</strong> Diese Seite gab es nicht.</p><p><strong>Nachher:</strong> Die ganze Seite ist neu: Beitrittserklärung mit den Texten und Feldern der PDF-Vorlage. ‚Weiter zur E-Mail‘ öffnet eine fertig ausgefüllte E-Mail an den Verein; die Seite selbst überträgt keine Daten. Fehlende Pflichtfelder werden rot hinterlegt, mit deutschen Meldungen am Feld. Darunter steht die Datenschutzinformation für Mitglieder aus der Vorlage.</p><p><strong>Warum?</strong> Feedback · Beitrittserklärung: Der Verein braucht eine Beitrittserklärung wie bei UN:LOCKJU, auf einer Seite, die von der Startseite verlinkt ist. GitHub Pages kann keine Formulare verarbeiten.<br>Feedback · Vorlage: Texte und Felder aus der PDF-Vorlage ‚Beitrittserklärung‘ übernehmen, im Stil der Website, vorerst mit vorausgefüllter E-Mail statt Formular-Dienst.<br>Feedback · Fehlermeldungen: Die Fehlermeldungen kamen vom Browser und waren auf Englisch. Nicht ausgefüllte Felder sollen wie bei UN:LOCKJU rot hinterlegt sein.<br>Offen: Die Vereinsstatuten sind auf der Website nicht verlinkt. Ort und Unterschrift der Vorlage entfallen: Das Datum setzt die E-Mail automatisch ein, der Versand vom eigenen Postfach ersetzt die Unterschrift. Die Adresse ist in Straße, PLZ und Ort geteilt, damit Browser sie automatisch ausfüllen können.</p></div>
+<div role="tooltip" class="review-tip" id="tip-review-beitritt-seite-2" hidden><p><strong>Vorher:</strong> Diese Seite gab es nicht.</p><p><strong>Nachher:</strong> Mit eurer Mitgliedschaft stärkt ihr unseren Einsatz für Menschen mit ME/CFS. Füllt die Beitrittserklärung aus und schickt sie uns als E-Mail.</p><p><strong>Warum?</strong> Feedback · Beitrittserklärung: Der Verein braucht eine Beitrittserklärung wie bei UN:LOCKJU, auf einer Seite, die von der Startseite verlinkt ist. GitHub Pages kann keine Formulare verarbeiten.<br>Feedback · Vorlage: Texte und Felder aus der PDF-Vorlage ‚Beitrittserklärung‘ übernehmen, im Stil der Website, vorerst mit vorausgefüllter E-Mail statt Formular-Dienst.<br>Feedback · Fehlermeldungen: Die Fehlermeldungen kamen vom Browser und waren auf Englisch. Nicht ausgefüllte Felder sollen wie bei UN:LOCKJU rot hinterlegt sein.<br>Offen: Die Vereinsstatuten sind auf der Website nicht verlinkt. Ort und Unterschrift der Vorlage entfallen: Das Datum setzt die E-Mail automatisch ein, der Versand vom eigenen Postfach ersetzt die Unterschrift. Die Adresse ist in Straße, PLZ und Ort geteilt, damit Browser sie automatisch ausfüllen können.</p></div>
 </body>
 </html>

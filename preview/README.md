@@ -9,7 +9,7 @@ oder jedem Webspace. Zum Ansehen einfach `index.html` im Browser öffnen.
 index.html             Startseite (alle Abschnitte, Anker wie #aktionen, #spenden)
 rueckblick-2026.html   Rückblick auf den Aktionstag 2026
 betroffene.html        Berichte von Betroffenen
-mitglied-werden.html   Beitrittserklärung (Formular, Versand über Form.taxi)
+mitglied-werden.html   Beitrittserklärung (Formular, das eine fertige E-Mail an den Verein öffnet)
 impressum.html         Impressum
 datenschutz.html       Datenschutzerklärung
 favicon.ico
@@ -17,15 +17,14 @@ CNAME                  eigene Domain für GitHub Pages (nicht löschen)
 assets/
   css/main.css         gesamtes Styling (Farben, Schriften, Bausteine, Mobil-Regeln)
   js/main.js           Menü-Knopf für Handy und Tablet
-  js/beitritt.js       Versand der Beitrittserklärung (nur auf mitglied-werden.html)
+  js/beitritt.js       Prüfung und E-Mail-Text der Beitrittserklärung (nur auf mitglied-werden.html)
   fonts/               Montserrat + Atkinson Hyperlegible, lokal (SIL Open Font License)
   img/                 Logos, Flyer, QR-Code, og-image.jpg (Vorschaubild beim Teilen, 1200 × 630)
   video/               Videos + Vorschaubilder
 ```
 
 Es werden keine externen Dienste geladen (keine Google Fonts, kein Tracking, keine Einbettungen).
-Nur das Absenden der Beitrittserklärung geht an den Formular-Dienst Form.taxi: Dessen Sendeadresse
-steht im `action`-Attribut des Formulars in `mitglied-werden.html`.
+Die Beitrittserklärung überträgt nichts: Sie öffnet eine ausgefüllte E-Mail im Programm der Nutzer:innen.
 
 ## Häufige Änderungen
 
