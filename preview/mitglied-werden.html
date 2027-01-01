@@ -22,10 +22,10 @@
   <link rel="icon" href="favicon.ico">
   <link rel="preload" href="assets/fonts/montserrat-600-800.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/fonts/atkinson-400.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="assets/css/main.css?v=451f192a">
+  <link rel="stylesheet" href="assets/css/main.css?v=3b7ad506">
   <script>document.documentElement.classList.add("js");</script>
   <script src="assets/js/main.js?v=7dde6fda" defer></script>
-  <script src="assets/js/beitritt.js?v=ea5e3fc8" defer></script>
+  <script src="assets/js/beitritt.js?v=00fb1108" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -104,7 +104,15 @@
           </label>
         </fieldset>
 
-        <p class="form__fee" id="beitritt-beitrag"><span>Mitgliedsbeitrag:</span> <strong>30 Euro pro Jahr</strong></p>
+        <div class="payment">
+          <p class="payment__fee" id="beitritt-beitrag"><span>Mitgliedsbeitrag:</span> <strong>30 Euro pro Jahr</strong></p>
+          <p class="payment__note" id="beitritt-zahlung">Bitte überweist den Mitgliedsbeitrag innerhalb von 14 Tagen auf das Vereinskonto:</p>
+          <dl class="payment__account">
+            <div><dt>Empfänger</dt><dd id="beitritt-empfaenger">Solidarität ME/CFS</dd></div>
+            <div><dt>IBAN</dt><dd class="payment__iban" id="beitritt-iban">AT91 3836 7000 0053 7746</dd></div>
+            <div><dt>Verwendungszweck</dt><dd>Mitgliedsbeitrag und euer Name</dd></div>
+          </dl>
+        </div>
         <p class="form__text" id="beitritt-pflichten">Ich verpflichte mich, den festgesetzten Mitgliedsbeitrag fristgerecht zu bezahlen. Mir ist bekannt, dass die Mitgliedschaft erst mit Annahme des Antrags durch die vom Vorstand beauftragte Person bzw. Personen zustande kommt. Der Austritt ist jederzeit schriftlich gegenüber dem Vorstand möglich.</p>
         <p class="form__text" id="beitritt-daten">Meine Daten werden zur Bearbeitung des Antrags und Verwaltung der Mitgliedschaft gemäß §&nbsp;17b der Vereinsstatuten und den geltenden Datenschutzbestimmungen verarbeitet. Die <a href="#datenschutzinformation">Datenschutzinformation des Vereins</a> habe ich erhalten.</p>
 
@@ -119,6 +127,7 @@
         <div class="form-message" id="beitritt-weiter" role="status" hidden>
           <p><strong>Bitte schickt jetzt die E-Mail ab.</strong> Es hat sich kein E-Mail-Programm geöffnet? Dann kopiert diesen Text und schickt ihn an <a href="mailto:solidaritaetfuermecfs@gmail.com">solidaritaetfuermecfs@gmail.com</a>:</p>
           <textarea id="beitritt-text" rows="12" readonly aria-label="Text der Beitrittserklärung"></textarea>
+          <p class="form-message__after">Die Kontodaten für den Mitgliedsbeitrag stehen auch in der E-Mail.</p>
         </div>
       </form>
 
